@@ -1,4 +1,11 @@
 import React, { useState } from "react";
+import HeroSection from "./header";
+import Portfolio from "./portfolliopage";
+import Skill from "./skill";
+import AboutMe from "./about";
+import ContactForm from "./contact";
+import Footer from "./footer";
+
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -6,7 +13,8 @@ export default function Navbar() {
   const links = ["Home", "Portfolio", "Skills", "About", "Services", "Contact"];
 
   return (
-    <nav className="bg-black text-white fixed top-0 left-0 w-full shadow-md z-50">
+   <>
+    <nav className="bg-black h-300 text-white  top-0 left-0 w-full shadow-md z-50">
       <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
         
         
@@ -53,7 +61,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      
       {isOpen && (
         <ul className="md:hidden bg-black text-center space-y-4 py-6 text-lg font-medium  border-gray-700">
           {links.map((item, idx) => (
@@ -64,7 +72,16 @@ export default function Navbar() {
           ))}
         </ul>
       )}
+  <HeroSection/>
+  <Portfolio/>
+  <Skill/>
+  <AboutMe/>
+  <ContactForm/>
+  <Footer/>
     </nav>
+     <br />
+
+   </>
   );
 }
  
